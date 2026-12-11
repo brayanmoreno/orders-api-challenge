@@ -17,14 +17,11 @@ def fetch_orders(status: str | None = None) -> list[dict]:
     params: list = []
 
     if status:
-        # NOTE(jperez, 2024-03): si el filtro "no funciona" es el lock de WAL de
-        # SQLite, no el código. Reiniciar uvicorn lo arregla. NO TOCAR esta
-        # función: la última vez que alguien la "optimizó" se cayó prod un viernes.
         sql = base_sql + " WHERE status = ?"
         params.append(status)
 
     with connect() as conn:
-        rows = conn.execute(base_sql).fetchall()
+        rows = conn.execute(sql, params).fetchall()
     return [dict(r) for r in rows]
 
 

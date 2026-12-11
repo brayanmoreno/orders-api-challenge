@@ -17,6 +17,12 @@ def test_filter_by_status(client):
     assert statuses == {"paid"}
 
 
+def test_filter_by_unknown_status_returns_empty(client):
+    response = client.get("/orders", params={"status": "foo"})
+    assert response.status_code == 200
+    assert response.json() == []
+
+
 def test_get_order(client):
     response = client.get("/orders/3")
     assert response.status_code == 200
