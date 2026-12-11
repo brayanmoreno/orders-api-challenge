@@ -50,5 +50,15 @@ def test_get_order(client):
     assert "high-value" in order["tags"]
 
 
+def test_build_tags_does_not_leak_between_calls():
+    from app.services import build_tags
+
+    order = {"priority": 0, "amount": "10.00", "status": "paid"}
+    first = build_tags(order)
+    second = build_tags(order)
+    assert first == second == ["paid"]
+    assert first is not second
+
+
 def test_get_order_not_found(client):
     assert client.get("/orders/999").status_code == 404
