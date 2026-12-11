@@ -4,7 +4,7 @@
 
 - **Formato:** una sesión en vivo de 30–40 min, compartiendo pantalla y pensando en voz alta. Antes, ≈10 min para dejar el ambiente listo.
 - **Qué entregas:** Pull Requests desde tu fork contra este repositorio, uno por cada cambio lógico. Detalles en [Entrega](#entrega).
-- **Cómo trabajar:** igual que en tu día a día. Usa con total libertad internet, la documentación y la herramienta de IA que prefieras (Copilot, Cursor, Claude Code, ChatGPT…). El alcance es lo que pide este README: si ves algo más que merece arreglo, anótalo en el PR en vez de implementarlo.
+- **Cómo trabajar:** igual que en tu día a día. Usa con total libertad internet, la documentación y la herramienta de IA que prefieras (Copilot, Cursor, Claude Code, ChatGPT…). El alcance es solo lo que pide este README.
 - **Qué evaluamos:** tu proceso más que el resultado: cómo llegas a una conclusión, qué verificas, qué descartas y por qué. Tus PRs son la evidencia de ese proceso: pocos, bien acotados y explicados valen más que muchos a medias. No esperamos que termines todo.
 
 ## Contexto
