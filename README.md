@@ -38,7 +38,9 @@ Piensa en voz alta. Puedes hacer preguntas en cualquier momento: aclarar requisi
 1. **"El filtro por estado no hace nada."** `GET /orders?status=paid` devuelve pedidos con cualquier estado.
 2. **"Pedidos grandes mal calculados."** `GET /orders/large?min_amount=500` muestra un pedido de $8.75 y no muestra el de $1.500.
 3. **"Error 500 en estadísticas."** Abrir las estadísticas de `hooli`, un cliente nuevo, rompe la pantalla.
-4. **"Etiquetas raras en el detalle."** A veces `GET /orders/{id}` muestra etiquetas que no corresponden al pedido. Soporte no logra reproducirlo siempre.
+4. **"Etiquetas raras en el detalle."** Así nos llegó el reporte:
+
+   > "Estaba revisando en el panel los pedidos de Acme, uno tras otro. Abrí el 3, un envío grande y prioritario, y justo después el 1, que está pagado y no tiene prioridad. En el 1 me aparecieron `priority`, `high-value` y `shipped`, además de `paid`: las mismas etiquetas que tenía el 3. Lo volvimos a probar y a veces sale bien y a veces no."
 
 Para cada reporte: reprodúcelo, encuentra la causa, corrígela y, si alcanzas, deja un test que lo cubra.
 
