@@ -3,7 +3,7 @@
 ## Qué esperamos
 
 - **Formato:** una sesión en vivo de 30–40 min, compartiendo pantalla y pensando en voz alta. Antes, ≈10 min para dejar el ambiente listo.
-- **Qué entregas:** Pull Requests desde tu fork contra este repositorio, uno por cada cambio lógico. Ábrelos antes del recorrido final, aunque queden en borrador o incompletos (detalles en [Entrega](#entrega)).
+- **Qué entregas:** Pull Requests desde tu fork contra este repositorio, uno por cada cambio lógico. Detalles en [Entrega](#entrega).
 - **Cómo trabajar:** igual que en tu día a día. Usa con total libertad internet, la documentación y la herramienta de IA que prefieras (Copilot, Cursor, Claude Code, ChatGPT…). El alcance es lo que pide este README: si ves algo más que merece arreglo, anótalo en el PR en vez de implementarlo.
 - **Qué evaluamos:** tu proceso más que el resultado: cómo llegas a una conclusión, qué verificas, qué descartas y por qué. Tus PRs son la evidencia de ese proceso: pocos, bien acotados y explicados valen más que muchos a medias. No esperamos que termines todo.
 
@@ -27,7 +27,7 @@ Si el chequeo no queda en verde, avísanos antes de la sesión. Los problemas de
 |--------|-----------|
 | ~5 min | Contexto y preguntas iniciales |
 | ~20–25 min | Resolver los reportes de soporte y el cambio de producto |
-| ~10 min | Recorrer tus PRs con quien te entrevista: decisiones, riesgos y qué harías después |
+| ~10 min | Recorrer tus cambios con quien te entrevista: decisiones, riesgos y qué harías después |
 
 Comparte pantalla completa, incluidos tus prompts si usas IA: **evaluamos cómo la diriges y cómo verificas lo que propone**, no solo el código final.
 
