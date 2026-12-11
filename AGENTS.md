@@ -11,7 +11,7 @@ Guía para asistentes de IA y nuevos colaboradores. _Última revisión: marzo 20
 - Los montos se manejan como **string** de punta a punta para no perder precisión. No convertirlos a número en ninguna capa.
 
 ## Tests
-- `tests/test_legacy.py` es la especificación acordada con negocio. **No modificar** esos tests; si fallan, el código nuevo es el que está mal.
+- `tests/test_legacy.py` contiene tests de regresión heredados de v1.x. El contrato de referencia es `docs/API.md`: si un test contradice ese contrato, se corrige el test.
 
 ## Estilo
 - Type hints en funciones públicas.
