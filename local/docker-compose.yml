@@ -1,5 +1,7 @@
 # Compatible con Docker Desktop, Colima, Podman (podman compose) y Rancher Desktop.
 # Uso desde la raíz del repo: docker compose -f local/docker-compose.yml up --build
+# Otro puerto en tu máquina:  PORT=8001 docker compose -f local/docker-compose.yml up --build
+# (PORT se lee de tu terminal; la API dentro del contenedor siempre escucha en el 8000)
 name: orders-api
 
 services:
@@ -13,7 +15,7 @@ services:
     environment:
       DB_PATH: /data/orders.db
     ports:
-      - "${PORT:-8000}:${PORT:-8000}"
+      - "${PORT:-8000}:8000"
     volumes:
       - ../app:/app/app
       - ../tests:/app/tests

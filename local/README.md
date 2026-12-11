@@ -45,8 +45,8 @@ pytest
 No depende de ningún runtime en particular: sirve cualquiera compatible con `compose`.
 
 ```bash
-cp local/conf/app.env.example local/conf/app.env   # opcional: cambiar PORT
 docker compose -f local/docker-compose.yml up --build
+# Otro puerto:  PORT=8001 docker compose -f local/docker-compose.yml up --build
 # Podman:  podman compose -f local/docker-compose.yml up --build
 
 # Tests dentro del contenedor
@@ -75,7 +75,7 @@ Si usas [`just`](https://github.com/casey/just), `local/justfile` tiene atajos (
 
 | Síntoma | Solución |
 |---|---|
-| `Address already in use` | Otro proceso usa el 8000: `uvicorn app.main:app --port 8001` o `PORT=8001` en `local/conf/app.env` |
+| `Address already in use` / `port is already allocated` | Otro proceso usa el 8000: `uvicorn app.main:app --port 8001`, o con contenedor `PORT=8001 docker compose -f local/docker-compose.yml up --build` |
 | `ModuleNotFoundError: app` | Ejecuta los comandos desde la **raíz** del repo, no desde `local/` |
 | Python 3.11 o menor | Usa la opción 1 (`uv` trae su propio Python) |
 | Windows: errores raros de fin de línea | Clona dentro de WSL (`~/…`), no en `/mnt/c/…` |
