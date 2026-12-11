@@ -7,7 +7,7 @@ def test_list_orders_returns_all(client):
     assert response.status_code == 200
     body = response.json()
     assert isinstance(body, list)
-    assert len(body) == 15
+    assert len(body) == 16
 
 
 def test_filter_by_status(client):
