@@ -21,6 +21,8 @@ def customer_stats(orders: list[dict]) -> dict:
     Cancelled orders are excluded from the totals.
     """
     valid = [o for o in orders if o["status"] != "cancelled"]
+    if not valid:
+        return {"orders": 0, "total": 0, "average": 0}
     total = sum(float(o["amount"]) for o in valid)
     return {
         "orders": len(valid),
