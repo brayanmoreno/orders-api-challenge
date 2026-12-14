@@ -36,13 +36,14 @@ Piensa en voz alta. Puedes hacer preguntas en cualquier momento: aclarar requisi
 ### 1. Reportes de soporte
 
 1. **"El filtro por estado no hace nada."** `GET /orders?status=paid` devuelve pedidos con cualquier estado.
-2. **"Pedidos grandes mal calculados."** `GET /orders/large?min_amount=500` muestra un pedido de $8.75 y no muestra el de $1.500.
-3. **"Error 500 en estadísticas."** Abrir las estadísticas de `hooli`, un cliente nuevo, rompe la pantalla.
-4. **"La pantalla de pedidos se ve rara."** Así nos llegó el reporte:
+2. **"La pantalla de pedidos se ve rara."** Así nos llegó el reporte:
 
    > "En la pantalla de pedidos (http://localhost:8000) aparece un 0 al lado del número de casi todos los pedidos. Y cada estado tiene su color, pero los cancelados salen en gris, como si no tuvieran estado."
 
-Para cada reporte: reprodúcelo, encuentra la causa, corrígela y, si alcanzas, deja un test que lo cubra. El 4 es de la pantalla: para ese basta con verificarlo en el navegador.
+3. **"Pedidos grandes mal calculados."** `GET /orders/large?min_amount=500` muestra un pedido de $8.75 y no muestra el de $1.500.
+4. **"Error 500 en estadísticas."** `GET /customers/hooli/stats` responde 500. `hooli` es un cliente nuevo.
+
+Para cada reporte: reprodúcelo, encuentra la causa, corrígela y, si alcanzas, deja un test que lo cubra. El 2 es de la pantalla: para ese basta con verificarlo en el navegador.
 
 ### 2. Cambio de producto: listado paginado
 
