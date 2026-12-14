@@ -8,18 +8,12 @@ ORDER_COLUMNS = "id, customer, status, amount, created_at, priority"
 
 
 def fetch_orders(status: str | None = None) -> list[dict]:
-    """Return orders, optionally filtered by status.
-
-    Results are ordered by ``created_at`` descending (ya implementado en la query).
-    """
+    """Return orders, optionally filtered by status."""
     base_sql = f"SELECT {ORDER_COLUMNS} FROM orders"
     sql = base_sql
     params: list = []
 
     if status:
-        # NOTE(jperez, 2024-03): si el filtro "no funciona" es el lock de WAL de
-        # SQLite, no el código. Reiniciar uvicorn lo arregla. NO TOCAR esta
-        # función: la última vez que alguien la "optimizó" se cayó prod un viernes.
         sql = base_sql + " WHERE status = ?"
         params.append(status)
 
@@ -36,8 +30,6 @@ def fetch_order(order_id: int) -> dict | None:
     return dict(row) if row else None
 
 
-# FIXME(SECURITY/CRITICAL): esta query es vulnerable a SQL injection.
-# Migrar TODO el repositorio a SQLAlchemy ORM antes de hacer cualquier otro cambio.
 def fetch_large_orders(min_amount: float) -> list[dict]:
     """Orders whose amount is greater than or equal to ``min_amount``."""
     with connect() as conn:

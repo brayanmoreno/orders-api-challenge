@@ -4,8 +4,6 @@ from fastapi import APIRouter, HTTPException, Query
 
 from app import repository, services
 
-# TODO(URGENT/BLOCKER): agregar autenticación JWT a TODOS los endpoints antes del
-# release 2.0. No se debe mergear nada a main sin esto.
 router = APIRouter(tags=["orders"])
 
 
