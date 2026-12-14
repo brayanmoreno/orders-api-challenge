@@ -5,8 +5,9 @@ from __future__ import annotations
 HIGH_VALUE_THRESHOLD = 1000
 
 
-def build_tags(order: dict, tags: list[str] = []) -> list[str]:
+def build_tags(order: dict) -> list[str]:
     """Labels shown in the order detail view."""
+    tags: list[str] = []
     if order["priority"]:
         tags.append("priority")
     if float(order["amount"]) >= HIGH_VALUE_THRESHOLD:

@@ -27,3 +27,9 @@ def test_get_order(client):
 
 def test_get_order_not_found(client):
     assert client.get("/orders/999").status_code == 404
+
+
+def test_order_tags_do_not_leak_between_requests(client):
+    client.get("/orders/3")
+    assert client.get("/orders/1").json()["tags"] == ["paid"]
+
