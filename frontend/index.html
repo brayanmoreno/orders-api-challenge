@@ -5,23 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pedidos</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1f2933; }
-    h1 { font-size: 1.5rem; }
-    table { border-collapse: collapse; width: 100%; max-width: 760px; }
-    th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e4e7eb; }
-    th { font-size: 0.8rem; text-transform: uppercase; color: #616e7c; }
-    .amount { text-align: right; font-variant-numeric: tabular-nums; }
-    .star { color: #f0b429; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f6f8; color: #1f2933; }
+    .page { max-width: 880px; margin: 0 auto; padding: 2.5rem 1rem; }
 
-    .badge { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.85rem; background: #e4e7eb; color: #3e4c59; }
-    .status-pending  { background: #fff3c4; color: #8d2b0b; }
-    .status-paid     { background: #c6f7e2; color: #014d40; }
-    .status-shipped  { background: #dceefb; color: #0b4f8a; }
-    .status-canceled { background: #ffe3e3; color: #8a041a; }
+    .card { background: #fff; border: 1px solid #e4e7eb; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+                   padding: 1.25rem 1.5rem; border-bottom: 1px solid #eef0f3; }
+    .card-header h1 { margin: 0; font-size: 1.25rem; }
+    .card-header p { margin: 0.25rem 0 0; color: #7b8794; font-size: 0.875rem; }
+    .count { background: #eef2ff; color: #3730a3; font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 999px; }
+    .message { margin: 0; padding: 2rem 1.5rem; color: #616e7c; }
+
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 0.8rem 1.5rem; white-space: nowrap; }
+    th { background: #f9fafb; color: #7b8794; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em;
+         text-transform: uppercase; border-bottom: 1px solid #eef0f3; }
+    td { border-bottom: 1px solid #f1f3f5; font-size: 0.925rem; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafbfc; }
+
+    .order-id { font-weight: 600; }
+    .star { color: #f0b429; }
+    .customer { display: flex; align-items: center; gap: 0.6rem; text-transform: capitalize; }
+    .avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+              background: #e0e7ff; color: #3730a3; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+    .amount { text-align: right; font-variant-numeric: tabular-nums; }
+    td.amount { font-weight: 600; }
+    .time { display: block; color: #9aa5b1; font-size: 0.8rem; }
+
+    .badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.65rem; border-radius: 999px;
+             font-size: 0.8rem; font-weight: 500; text-transform: capitalize; background: #eef0f3; color: #52606d; }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .status-pending  { background: #fef3c7; color: #92400e; }
+    .status-paid     { background: #d1fae5; color: #065f46; }
+    .status-shipped  { background: #dbeafe; color: #1e40af; }
+    .status-canceled { background: #fee2e2; color: #991b1b; }
   </style>
 </head>
 <body>
-  <h1>Pedidos</h1>
   <div id="root"></div>
 
   <!-- React y Babel vienen de un CDN: no hace falta Node ni un paso de build.
@@ -35,6 +59,43 @@
 
     function StatusBadge({ status }) {
       return <span className={`badge status-${status}`}>{status}</span>;
+    }
+
+    function OrdersTable({ orders }) {
+      return (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Cliente</th>
+                <th>Estado</th>
+                <th className="amount">Monto</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.map((order) => (
+                <tr key={order.id}>
+                  <td className="order-id">#{order.id} {order.priority && <span className="star" title="Prioritario">★</span>}</td>
+                  <td>
+                    <span className="customer">
+                      <span className="avatar">{order.customer[0]}</span>
+                      {order.customer}
+                    </span>
+                  </td>
+                  <td><StatusBadge status={order.status} /></td>
+                  <td className="amount">${order.amount}</td>
+                  <td>
+                    {order.created_at.slice(0, 10)}
+                    <span className="time">{order.created_at.slice(11, 16)}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     }
 
     function App() {
@@ -51,32 +112,24 @@
           .catch((err) => setError(err.message));
       }, []);
 
-      if (error) return <p>No se pudieron cargar los pedidos ({error}).</p>;
-      if (orders === null) return <p>Cargando…</p>;
+      let content;
+      if (error) content = <p className="message">No se pudieron cargar los pedidos ({error}).</p>;
+      else if (orders === null) content = <p className="message">Cargando…</p>;
+      else content = <OrdersTable orders={orders} />;
 
       return (
-        <table>
-          <thead>
-            <tr>
-              <th>Pedido</th>
-              <th>Cliente</th>
-              <th>Estado</th>
-              <th className="amount">Monto</th>
-              <th>Fecha</th>
-            </tr>
-          </thead>
-          <tbody>
-            {orders.map((order) => (
-              <tr key={order.id}>
-                <td>#{order.id} {order.priority && <span className="star" title="Prioritario">★</span>}</td>
-                <td>{order.customer}</td>
-                <td><StatusBadge status={order.status} /></td>
-                <td className="amount">${order.amount}</td>
-                <td>{order.created_at.replace("T", " ").slice(0, 16)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <main className="page">
+          <section className="card">
+            <header className="card-header">
+              <div>
+                <h1>Pedidos</h1>
+                <p>Todos los clientes</p>
+              </div>
+              {orders !== null && <span className="count">{orders.length} pedidos</span>}
+            </header>
+            {content}
+          </section>
+        </main>
       );
     }
 
