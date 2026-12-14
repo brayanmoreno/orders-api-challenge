@@ -20,6 +20,7 @@ Debe terminar con `✔ Todo listo`. **Es normal que algunos tests fallen**: son 
 ```bash
 # Instalar uv (una vez)
 curl -LsSf https://astral.sh/uv/install.sh | sh       # macOS / Linux / WSL
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"   # Windows (PowerShell)
 # o: brew install uv  |  pipx install uv
 
 # Desde la raíz del repo
