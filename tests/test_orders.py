@@ -33,3 +33,8 @@ def test_order_tags_do_not_leak_between_requests(client):
     client.get("/orders/3")
     assert client.get("/orders/1").json()["tags"] == ["paid"]
 
+
+def test_frontend_is_served(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]

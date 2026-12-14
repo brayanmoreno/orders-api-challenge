@@ -9,7 +9,7 @@
 
 ## Contexto
 
-Mantienes la API interna de pedidos de la empresa (FastAPI + SQLite). Soporte acumuló varios reportes y producto pidió un cambio pequeño en el listado.
+Mantienes la API interna de pedidos de la empresa (FastAPI + SQLite) y la pantalla de pedidos que la usa (React). Soporte acumuló varios reportes y producto pidió un cambio pequeño en el listado.
 
 ## Antes de la entrevista (≈10 min)
 
@@ -38,11 +38,11 @@ Piensa en voz alta. Puedes hacer preguntas en cualquier momento: aclarar requisi
 1. **"El filtro por estado no hace nada."** `GET /orders?status=paid` devuelve pedidos con cualquier estado.
 2. **"Pedidos grandes mal calculados."** `GET /orders/large?min_amount=500` muestra un pedido de $8.75 y no muestra el de $1.500.
 3. **"Error 500 en estadísticas."** Abrir las estadísticas de `hooli`, un cliente nuevo, rompe la pantalla.
-4. **"Etiquetas raras en el detalle."** Así nos llegó el reporte:
+4. **"La pantalla de pedidos se ve rara."** Así nos llegó el reporte:
 
-   > "Estaba revisando en el panel los pedidos de Acme, uno tras otro. Abrí el 3, un envío grande y prioritario, y justo después el 1, que está pagado y no tiene prioridad. En el 1 me aparecieron `priority`, `high-value` y `shipped`, además de `paid`: las mismas etiquetas que tenía el 3. Lo volvimos a probar y a veces sale bien y a veces no."
+   > "En la pantalla de pedidos (http://localhost:8000) aparece un 0 al lado del número de casi todos los pedidos. Y cada estado tiene su color, pero los cancelados salen en gris, como si no tuvieran estado."
 
-Para cada reporte: reprodúcelo, encuentra la causa, corrígela y, si alcanzas, deja un test que lo cubra.
+Para cada reporte: reprodúcelo, encuentra la causa, corrígela y, si alcanzas, deja un test que lo cubra. El 4 es de la pantalla: para ese basta con verificarlo en el navegador.
 
 ### 2. Cambio de producto: listado paginado
 
@@ -69,7 +69,7 @@ Tu entrega son **Pull Requests contra este repositorio** (haz un fork y abre los
 ## Comandos útiles
 
 ```bash
-uv run uvicorn app.main:app --reload     # API en http://localhost:8000 (docs en /docs)
+uv run uvicorn app.main:app --reload     # pantalla en http://localhost:8000, docs de la API en /docs
 uv run pytest                            # tests
 uv run python -m app.seed --reset        # recrear la base local
 ```

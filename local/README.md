@@ -3,6 +3,8 @@
 Tres formas de levantar el proyecto. Elige **una**; la recomendada es `uv`.
 Todas sirven en macOS, Linux y Windows (con WSL2).
 
+La pantalla de pedidos (React) la sirve la misma API en `http://localhost:8000`: no necesitas Node ni `npm install`.
+
 Al terminar, corre el chequeo:
 
 ```bash
@@ -25,7 +27,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 # Desde la raíz del repo
 uv sync
-uv run uvicorn app.main:app --reload    # http://localhost:8000/docs
+uv run uvicorn app.main:app --reload    # pantalla: http://localhost:8000 · API: /docs
 uv run pytest
 ```
 

@@ -18,6 +18,7 @@ services:
       - "${PORT:-8000}:8000"
     volumes:
       - ../app:/app/app
+      - ../frontend:/app/frontend
       - ../tests:/app/tests
       - ../scripts:/app/scripts
       - orders_data:/data

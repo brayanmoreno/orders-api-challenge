@@ -68,8 +68,9 @@ try:
 
     with TestClient(app) as client:
         check("La API responde /health", client.get("/health").status_code == 200)
+        check("La pantalla de pedidos responde /", client.get("/").status_code == 200)
 except Exception as exc:  # noqa: BLE001
-    check("La API responde /health", False, repr(exc))
+    check("La API y la pantalla responden", False, repr(exc))
 
 # Avisos no bloqueantes: git/gh solo se usan para entregar.
 WARN = "\033[33m!\033[0m"

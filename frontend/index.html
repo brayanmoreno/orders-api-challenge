@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1f2933; }
+    h1 { font-size: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; max-width: 760px; }
+    th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e4e7eb; }
+    th { font-size: 0.8rem; text-transform: uppercase; color: #616e7c; }
+    .amount { text-align: right; font-variant-numeric: tabular-nums; }
+    .star { color: #f0b429; }
+
+    .badge { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.85rem; background: #e4e7eb; color: #3e4c59; }
+    .status-pending  { background: #fff3c4; color: #8d2b0b; }
+    .status-paid     { background: #c6f7e2; color: #014d40; }
+    .status-shipped  { background: #dceefb; color: #0b4f8a; }
+    .status-canceled { background: #ffe3e3; color: #8a041a; }
+  </style>
+</head>
+<body>
+  <h1>Pedidos</h1>
+  <div id="root"></div>
+
+  <!-- React y Babel vienen de un CDN: no hace falta Node ni un paso de build.
+       Babel avisa en la consola que no es para producción; es esperable. -->
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.development.js"></script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"></script>
+
+  <script type="text/babel" data-presets="react">
+    const { useEffect, useState } = React;
+
+    function StatusBadge({ status }) {
+      return <span className={`badge status-${status}`}>{status}</span>;
+    }
+
+    function App() {
+      const [orders, setOrders] = useState(null);
+      const [error, setError] = useState(null);
+
+      useEffect(() => {
+        fetch("/orders")
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+          })
+          .then(setOrders)
+          .catch((err) => setError(err.message));
+      }, []);
+
+      if (error) return <p>No se pudieron cargar los pedidos ({error}).</p>;
+      if (orders === null) return <p>Cargando…</p>;
+
+      return (
+        <table>
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Cliente</th>
+              <th>Estado</th>
+              <th className="amount">Monto</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            {orders.map((order) => (
+              <tr key={order.id}>
+                <td>#{order.id} {order.priority && <span className="star" title="Prioritario">★</span>}</td>
+                <td>{order.customer}</td>
+                <td><StatusBadge status={order.status} /></td>
+                <td className="amount">${order.amount}</td>
+                <td>{order.created_at.replace("T", " ").slice(0, 16)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
