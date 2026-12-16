@@ -79,6 +79,7 @@ Si usas [`just`](https://github.com/casey/just), `local/justfile` tiene atajos (
 | Síntoma | Solución |
 |---|---|
 | `Address already in use` / `port is already allocated` | Otro proceso usa el 8000: `uvicorn app.main:app --port 8001`, o con contenedor `PORT=8001 docker compose -f local/docker-compose.yml up --build` |
+| La pantalla de pedidos queda en blanco | Carga React desde `cdn.jsdelivr.net`: necesitas internet y que tu red (VPN, proxy, firewall) no bloquee ese dominio |
 | `ModuleNotFoundError: app` | Ejecuta los comandos desde la **raíz** del repo, no desde `local/` |
 | Python 3.11 o menor | Usa la opción 1 (`uv` trae su propio Python) |
 | Windows: errores raros de fin de línea | Clona dentro de WSL (`~/…`), no en `/mnt/c/…` |

@@ -4,17 +4,21 @@ Uso:
     uv run python scripts/check_env.py
     python scripts/check_env.py          # dentro de tu venv
 
-No usa red ni toca nada fuera del repositorio (salvo crear data/orders.db).
+Solo usa la red para comprobar que se puede descargar React desde el CDN que
+usa la pantalla. No toca nada fuera del repositorio (salvo crear data/orders.db).
 """
 
 from __future__ import annotations
 
 import importlib
 import os
+import re
 import shutil
 import socket
 import subprocess
+import ssl
 import sys
+import urllib.request
 import warnings
 from pathlib import Path
 
@@ -71,6 +75,32 @@ try:
         check("La pantalla de pedidos responde /", client.get("/").status_code == 200)
 except Exception as exc:  # noqa: BLE001
     check("La API y la pantalla responden", False, repr(exc))
+
+
+def _cdn_ok(url: str) -> bool:
+    try:
+        import certifi  # viene con httpx; evita falsos errores de certificados en algunos Python
+
+        context = ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        context = ssl.create_default_context()
+    try:
+        request = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(request, timeout=10, context=context) as response:
+            return response.status == 200
+    except Exception:  # noqa: BLE001
+        return False
+
+
+# La pantalla carga React y Babel desde un CDN: sin acceso a él queda en blanco.
+index_html = (ROOT / "frontend" / "index.html").read_text(encoding="utf-8")
+cdn_urls = re.findall(r'<script[^>]*\bsrc="(https://[^"]+)"', index_html)
+blocked = [url for url in cdn_urls if not _cdn_ok(url)]
+check(
+    "La pantalla puede descargar React desde el CDN",
+    not blocked,
+    f"no se pudo descargar {', '.join(blocked)}: revisa tu conexión, VPN, proxy o firewall",
+)
 
 # Avisos no bloqueantes: git/gh solo se usan para entregar.
 WARN = "\033[33m!\033[0m"
