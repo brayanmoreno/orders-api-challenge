@@ -2,36 +2,51 @@ def test_health(client):
     assert client.get("/health").json() == {"status": "ok"}
 
 
-def test_list_orders_returns_all(client):
+def test_list_orders_returns_all(client, add_order):
+    orders = [add_order(), add_order(), add_order()]
+
     response = client.get("/orders")
+
     assert response.status_code == 200
     body = response.json()
     assert isinstance(body, list)
-    assert len(body) == 16
+    assert sorted(o["id"] for o in body) == [o["id"] for o in orders]
 
 
-def test_filter_by_status(client):
+def test_filter_by_status(client, add_order):
+    paid = [add_order(status="paid"), add_order(status="paid")]
+    add_order(status="pending")
+    add_order(status="shipped")
+
     response = client.get("/orders", params={"status": "paid"})
+
     assert response.status_code == 200
-    statuses = {o["status"] for o in response.json()}
-    assert statuses == {"paid"}
+    assert sorted(o["id"] for o in response.json()) == [o["id"] for o in paid]
 
 
-def test_get_order(client):
-    response = client.get("/orders/3")
+def test_get_order(client, add_order):
+    order = add_order(customer="cliente-a", amount="1250.00")
+
+    response = client.get(f"/orders/{order['id']}")
+
     assert response.status_code == 200
-    order = response.json()
-    assert order["customer"] == "acme"
-    assert "high-value" in order["tags"]
+    body = response.json()
+    assert body["customer"] == "cliente-a"
+    assert "high-value" in body["tags"]
 
 
-def test_get_order_not_found(client):
-    assert client.get("/orders/999").status_code == 404
+def test_get_order_not_found(client, add_order):
+    order = add_order()
+    assert client.get(f"/orders/{order['id'] + 1}").status_code == 404
 
 
-def test_order_tags_do_not_leak_between_requests(client):
-    client.get("/orders/3")
-    assert client.get("/orders/1").json()["tags"] == ["paid"]
+def test_order_tags_do_not_leak_between_requests(client, add_order):
+    big = add_order(status="shipped", amount="1250.00", priority=True)
+    small = add_order(status="paid", amount="120.00")
+
+    client.get(f"/orders/{big['id']}")
+
+    assert client.get(f"/orders/{small['id']}").json()["tags"] == ["paid"]
 
 
 def test_frontend_is_served(client):
