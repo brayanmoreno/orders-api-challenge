@@ -1,7 +1,6 @@
 def test_customer_stats(client, add_order):
     add_order(customer="cliente-a", status="paid", amount="1500.00")
-    add_order(customer="cliente-a", status="paid", amount="50.00")
-    add_order(customer="cliente-a", status="cancelled", amount="300.00")
+    add_order(customer="cliente-a", status="shipped", amount="50.00")
 
     response = client.get("/customers/cliente-a/stats")
 
@@ -12,6 +11,24 @@ def test_customer_stats(client, add_order):
         "total": 1550.0,
         "average": 775.0,
     }
+
+
+def test_customer_stats_exclude_cancelled_orders(client, add_order):
+    add_order(customer="cliente-a", status="paid", amount="100.00")
+    add_order(customer="cliente-a", status="cancelled", amount="300.00")
+
+    response = client.get("/customers/cliente-a/stats")
+
+    assert response.json() == {"customer": "cliente-a", "orders": 1, "total": 100.0, "average": 100.0}
+
+
+def test_customer_stats_ignore_other_customers(client, add_order):
+    add_order(customer="cliente-a", status="paid", amount="100.00")
+    add_order(customer="cliente-b", status="paid", amount="900.00")
+
+    response = client.get("/customers/cliente-a/stats")
+
+    assert response.json() == {"customer": "cliente-a", "orders": 1, "total": 100.0, "average": 100.0}
 
 
 def test_unknown_customer(client, add_order):
