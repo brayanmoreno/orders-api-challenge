@@ -42,7 +42,7 @@
     .status-pending  { background: #fef3c7; color: #92400e; }
     .status-paid     { background: #d1fae5; color: #065f46; }
     .status-shipped  { background: #dbeafe; color: #1e40af; }
-    .status-canceled { background: #fee2e2; color: #991b1b; }
+    .status-cancelled { background: #fee2e2; color: #991b1b; }
   </style>
 </head>
 <body>
@@ -77,7 +77,7 @@
             <tbody>
               {orders.map((order) => (
                 <tr key={order.id}>
-                  <td className="order-id">#{order.id} {order.priority && <span className="star" title="Prioritario">★</span>}</td>
+                  <td className="order-id">#{order.id} {order.priority >= 1 && (<span className="star" title="Prioritario">★</span>)}</td>
                   <td>
                     <span className="customer">
                       <span className="avatar">{order.customer[0]}</span>

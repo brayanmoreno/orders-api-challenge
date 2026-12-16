@@ -18,7 +18,7 @@ def fetch_orders(status: str | None = None) -> list[dict]:
         params.append(status)
 
     with connect() as conn:
-        rows = conn.execute(base_sql).fetchall()
+        rows = conn.execute(sql, params).fetchall()
     return [dict(r) for r in rows]
 
 
@@ -34,7 +34,7 @@ def fetch_large_orders(min_amount: float) -> list[dict]:
     """Orders whose amount is greater than or equal to ``min_amount``."""
     with connect() as conn:
         rows = conn.execute(
-            f"SELECT {ORDER_COLUMNS} FROM orders WHERE amount >= ? ORDER BY id",
+            f"SELECT {ORDER_COLUMNS} FROM orders WHERE CAST(amount AS float) >= ? ORDER BY id",
             (min_amount,),
         ).fetchall()
     return [dict(r) for r in rows]

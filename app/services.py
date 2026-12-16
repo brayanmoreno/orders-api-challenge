@@ -23,8 +23,15 @@ def customer_stats(orders: list[dict]) -> dict:
     """
     valid = [o for o in orders if o["status"] != "cancelled"]
     total = sum(float(o["amount"]) for o in valid)
-    return {
-        "orders": len(valid),
-        "total": round(total, 2),
-        "average": round(total / len(valid), 2),
-    }
+    if len(valid)>0:      
+        return {
+            "orders": len(valid),
+            "total": round(total, 2),
+            "average": round(total / len(valid), 2),
+        }
+    else:
+        return {
+            "orders": len(valid),
+            "total": round(total, 2),
+            "average": 0,
+        }
